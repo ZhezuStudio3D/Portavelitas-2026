@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Instructivo Portavelitas - Zhezu Studio 3D</title>
   <style>
     * {
@@ -11,30 +11,42 @@
       padding: 0;
     }
 
+    :root {
+      --bg-page: #141417;
+      --bg-card: #ffffff;
+      --bg-pill: #232329;
+      --bg-pill-hover: #32323b;
+      --border-pill: #3a3a44;
+      --text-main: #f4f4f6;
+      --text-muted: #a1a1aa;
+      --text-dark: #18181b;
+    }
+
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #18181b;
-      color: #f4f4f5;
-      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 20px;
-      gap: 18px;
+      padding: 18px 16px calc(28px + env(safe-area-inset-bottom));
+      gap: 16px;
     }
 
     .topbar {
       width: 100%;
-      max-width: 820px;
+      max-width: 780px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
+      padding-top: 2px;
     }
 
     .brand-title {
-      font-size: 1rem;
+      font-size: clamp(0.95rem, 2.5vw, 1.08rem);
       font-weight: 700;
       letter-spacing: 0.02em;
       color: #ffffff;
@@ -42,7 +54,7 @@
 
     .stage-wrap {
       width: 100%;
-      max-width: 820px;
+      max-width: 780px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -54,7 +66,7 @@
     .progress-bar-wrap {
       width: 100%;
       height: 6px;
-      background: #27272a;
+      background: #27272d;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -63,20 +75,21 @@
       height: 100%;
       width: 12.5%;
       background: #ffffff;
+      border-radius: 999px;
       transition: width 0.25s ease;
     }
 
     .book-stage {
       width: 100%;
-      background: #ffffff;
-      color: #18181b;
-      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--text-dark);
+      border-radius: 14px;
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.55),
-        inset 18px 0 28px -18px rgba(0, 0, 0, 0.25);
-      border-left: 10px solid #27272a;
-      padding: 24px;
-      min-height: 420px;
+        0 22px 50px rgba(0, 0, 0, 0.55),
+        inset 16px 0 24px -18px rgba(0, 0, 0, 0.22);
+      border-left: 9px solid #27272d;
+      padding: 20px;
+      min-height: 360px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -90,7 +103,7 @@
       width: 100%;
       justify-content: center;
       align-items: center;
-      animation: fadePage 0.25s ease;
+      animation: fadePage 0.22s ease;
     }
 
     .page.active {
@@ -111,12 +124,14 @@
     .page img {
       width: 100%;
       height: auto;
-      max-height: 70vh;
+      max-height: 64vh;
       object-fit: contain;
       display: block;
+      border-radius: 4px;
     }
 
     .controls {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -126,10 +141,10 @@
 
     button {
       background: #ffffff;
-      color: #18181b;
+      color: var(--text-dark);
       border: none;
       padding: 10px 20px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
@@ -142,7 +157,7 @@
     }
 
     button:active:not(:disabled) {
-      transform: translateY(0);
+      transform: scale(0.98);
     }
 
     button:disabled {
@@ -152,16 +167,17 @@
 
     .page-indicator {
       font-size: 0.95rem;
-      font-weight: 600;
-      color: #e4e4e7;
-      min-width: 90px;
+      font-weight: 700;
+      color: #f4f4f6;
+      min-width: 72px;
       text-align: center;
+      font-variant-numeric: tabular-nums;
     }
 
     .fallback-msg {
       display: none;
       text-align: center;
-      color: #18181b;
+      color: var(--text-dark);
       font-size: 0.9rem;
       padding: 16px;
       line-height: 1.45;
@@ -175,20 +191,21 @@
       display: none !important;
     }
 
-    /* REDES SOCIALES */
     .social-footer {
       width: 100%;
-      max-width: 820px;
+      max-width: 780px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      padding-top: 4px;
+      padding-top: 2px;
+      margin-bottom: 12px;
     }
 
     .social-label {
       font-size: 0.82rem;
-      color: #a1a1aa;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
     }
 
     .social-links {
@@ -203,11 +220,11 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: #27272a;
-      color: #f4f4f5;
-      border: 1px solid #3f3f46;
+      background: var(--bg-pill);
+      color: var(--text-main);
+      border: 1px solid var(--border-pill);
       text-decoration: none;
-      padding: 8px 15px;
+      padding: 9px 16px;
       border-radius: 999px;
       font-size: 0.86rem;
       font-weight: 600;
@@ -215,15 +232,33 @@
     }
 
     .social-btn:hover {
-      background: #3f3f46;
-      border-color: #71717a;
+      background: var(--bg-pill-hover);
+      border-color: #6b6b7b;
       transform: translateY(-1px);
     }
 
+    .social-btn:active {
+      transform: scale(0.98);
+    }
+
     @media (max-width: 768px) {
+      body {
+        padding: 14px 14px calc(36px + env(safe-area-inset-bottom));
+        gap: 14px;
+      }
+
       .book-stage {
-        min-height: 320px;
+        min-height: 300px;
         padding: 14px;
+        border-radius: 12px;
+      }
+
+      .page img {
+        max-height: 56vh;
+      }
+
+      button {
+        padding: 10px 18px;
       }
     }
   </style>
